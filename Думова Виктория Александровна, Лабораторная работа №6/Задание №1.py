@@ -31,4 +31,4 @@ if __name__ == '__main__':
         for e in emails:
             print(e)
 
-    print(f"Найдено email-адресов: {len(emails)}"
+    print(f"Найдено email-адресов: {len(emails)}")
