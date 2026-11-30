@@ -3,7 +3,7 @@
 import re
 import argparse
 
-EMAIL_REGEX = re.compile(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b')
+EMAIL_REGEX = re.compile(r'\b[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b')
 ENCODING = 'utf-8'
 EXIT_ERROR = 1
 NEWLINE = '\n'
