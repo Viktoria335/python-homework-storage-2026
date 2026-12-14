@@ -2,6 +2,18 @@
 import math
 
 def request_positive_number(message: str) -> float:
+    """
+    Запрашивает у пользователя положительное число.
+
+    Args:
+        message (str): Текст приглашения для ввода.
+
+    Returns:
+        float: Положительное число, введённое пользователем.
+
+    Exceptions:
+        ValueError: Если введённое значение не является числом.
+    """
     while True:
         try:
             num = float(input(message))
@@ -12,11 +24,35 @@ def request_positive_number(message: str) -> float:
             print("Ошибка ввода. Введите число.")
 
 def find_hypotenuse() -> float:
+    """
+    Вычисляет гипотенузу прямоугольного треугольника по двум катетам.
+
+    Args:
+        None
+
+    Returns:
+        float: Длина гипотенузы.
+
+    Exceptions:
+        None
+    """
     side1 = request_positive_number("Длина первого катета: ")
     side2 = request_positive_number("Длина второго катета: ")
     return math.sqrt(side1 ** 2 + side2 ** 2)
 
 def find_leg() -> float:
+    """
+    Вычисляет катет прямоугольного треугольника по гипотенузе и известному катету.
+
+    Args:
+        None
+
+    Returns:
+        float: Длина искомого катета или None, если гипотенуза не длиннее катета.
+
+    Exceptions:
+        None
+    """
     hypotenuse = request_positive_number("Длина гипотенузы: ")
     leg = request_positive_number("Длина известного катета: ")
     if hypotenuse <= leg:
