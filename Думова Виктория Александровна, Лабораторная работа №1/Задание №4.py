@@ -10,6 +10,7 @@ ENCODE_MAP = {
 }
 
 DECODE_MAP = {v: k for k, v in ENCODE_MAP.items()}
+SPACE_SYMBOL: str = '/'
 
 if __name__ == '__main__':
     original_text = input("Текст для шифрования: ").lower()
@@ -18,7 +19,7 @@ if __name__ == '__main__':
         if sym in ENCODE_MAP:
             encoded_result.append(ENCODE_MAP[sym])
         elif sym == ' ':
-            encoded_result.append('/')
+            encoded_result.append(SPACE_SYMBOL)
         else:
             encoded_result.append(sym)
 
@@ -30,7 +31,7 @@ if __name__ == '__main__':
     for token in cipher_text.split():
         if token in DECODE_MAP:
             decoded_result.append(DECODE_MAP[token])
-        elif token == '/':
+        elif token == SPACE_SYMBOL:
             decoded_result.append(' ')
         else:
             decoded_result.append(token)
