@@ -3,6 +3,18 @@
 SPLIT_SYMBOL: str = ','
 
 def check_uniqueness(sequence: list) -> bool:
+    """
+    Проверяет, все ли элементы последовательности различны.
+
+    Args:
+        sequence (list): Список элементов для проверки.
+
+    Returns:
+        bool: True, если все элементы уникальны, иначе False.
+
+    Exceptions:
+        None
+    """
     return len(set(sequence)) == len(sequence)
 
 if __name__ == '__main__':
@@ -22,3 +34,4 @@ if __name__ == '__main__':
             print('Какая досада, обнаружены дубликаты. Попробуйте еще раз)')
     else:
         print('Из-за ошибки ввода проверка не может быть выполнена.')
+        
