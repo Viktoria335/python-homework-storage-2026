@@ -3,6 +3,7 @@ import string
 
 GLAS = set('уеыаоэяию')
 SOGLAS = set('йцкнгшщзхфвпрлджчсмтб')
+EXTRA_PUNCT: str = '.,!?;:-'
 
 if __name__ == '__main__':
     raw_text = input("Введите текст: ").lower()
@@ -19,7 +20,7 @@ if __name__ == '__main__':
             count_glas += 1
         elif char in SOGLAS:
             count_soglas += 1
-        elif char in string.punctuation + '.,!?;:-':
+        elif char in string.punctuation + EXTRA_PUNCT:
             count_punct += 1
 
     print(f"\nУникальных слов: {len(unique_words)}")
