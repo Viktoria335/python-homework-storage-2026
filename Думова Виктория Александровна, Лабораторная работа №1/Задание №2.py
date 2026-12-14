@@ -1,14 +1,28 @@
 #!/usr/bin/env python3
 
 SUBJECTS = ("Математика", "Физика", "Программирование", "История", "Ботаника")
+MIN_MARK: int = 3
+MAX_MARK: int = 5
 
 def get_valid_mark(subject_name: str) -> int:
+    """
+    Запрашивает у пользователя оценку по предмету и проверяет её валидность.
+
+    Args:
+        subject_name (str): Название предмета.
+
+    Returns:
+        int: Валидная оценка в диапазоне от MIN_MARK до MAX_MARK.
+
+    Exceptions:
+        ValueError: Если введённое значение не является целым числом.
+    """
     while True:
         try:
-            val = int(input(f"Оценка по предмету '{subject_name}' (3-5): "))
-            if 3 <= val <= 5:
+            val = int(input(f"Оценка по предмету '{subject_name}' ({MIN_MARK}-{MAX_MARK}): "))
+            if MIN_MARK <= val <= MAX_MARK:
                 return val
-            print("Ошибка: оценка должна быть от 3 до 5.")
+            print(f"Ошибка: оценка должна быть от {MIN_MARK} до {MAX_MARK}.")
         except ValueError:
             print("Ошибка: введите целое число!")
 
